@@ -1,0 +1,101 @@
+ospC_type	strain	gb_acc	Location	Source
+A	132a	DQ437446	NE USA	Human
+A	CS1	DQ437464	NE USA	I. scapularis
+A	CS2	DQ437465	NE USA	I. scapularis
+A	CS3	DQ437466	NE USA	I. scapularis
+A	PKa2	EF537420	Europe	Human
+A	IP1	EF537422	Europe	Human
+A	OC1	AF029860	New York	Tick
+A	132b	DQ437447	NE USA	Human
+A	NA	EU482041	New York	Human
+A	Ip2	L42887	France	Human
+A	2-1498 CA4	L81131	California	Human
+A	HII	U91792	Italy	Human
+A	IP3	U91797	France	Human
+A	L5	U91798	Austria	Human
+A	IP1	U91799	France	Human
+A	P1F	U91801	Austria	Human
+A	PKa	X69589	Germany	Human
+A	TXGW	X84783	Texas	Human
+A	B31	U01894	New York	Unknown
+B(nt59)	SMT44	FJ932735	California	I. pacificus
+B1	MI415	EF537413	Michigan	P. leucopus
+B2	ZS7	L42868	Germany	Tick
+B2	Lx36	EF537411	Europe	Human
+B	OC2	AF029861	New York	Tick
+B	NA	EU482042	New York	Human
+B	35B808	U91794	Germany	Tick
+B	61BV3	U91795	Germany	Human
+B	DK7	X73625	Denmark	Human
+B	PBre	X81522	Germany	Human
+B	BUR	X84765	New York	Human
+C	OC3	AF029862	New York	Tick
+C	JD1	DQ437462	NE USA	I. scapularis
+C	NA	EU482043	New York	Human
+D	OC4	AF029863	New York	Tick
+D	NA	EU482044	New York	Human
+D	CA-11.2A	L25413	California	Unknown
+E3	HRPW89	FJ932732	California	I. pacificus
+E	OC5	AF029864	New York	Tick
+E	OC7	AF029866	New York	Tick
+E	88a	DQ437459	New York	Human
+E	NA	EU482045	New York	Human
+E	28691	L42894	Pennsylvania	I. scapularis
+E	N40	U04240	Connecticut	Rodent
+F	27579	L42896	Connecticut	I. scapularis
+F	B. pacificus	X83555	California	I. pacificus
+F	OC6	AF029865	New York	Tick
+F	NA	EU482046	New York	Human
+F	2-1498 Son 188	L81130	California	Human
+G	OC8	AF029867	New York	Tick
+G	NA	EU482047	New York	Human
+G	72a	DQ437456	New York	Human
+H	OC9	AF029868	New York	Tick
+H	MI411	EF537400	Michigan	T. striatus
+H	NA	EU482048	New York	Human
+H3	MCCP65	FJ932733	California	Tick (nymph)
+I	OC10	AF029869	New York	Tick
+I	297	L42893	Connecticut	Unknown
+I	HB19	U04281	Connecticut	Human
+I	NA	EU482049	New York	Human
+I3	HPS6	FJ932734	California	Tick
+J	OC11	AF029870	New York	Tick
+J	118a	DQ437444	New York	Human
+J	NA	EU482050	New York	Human
+J	MIL	U91802	Slovakia	I. ricinus
+K	OC12	AF029871	New York	Tick
+K	OC13	AF029872	New York	Tick
+K	28354	L42895	Maryland	I. scapularis
+K	297	U08284	Connecticut	Human
+K	MUL	X84779	New York	Human
+K	KIPP	X84782	New York	Human
+K	272	X84785	Connecticut	Human
+K	NA	EU482051	New York	Human
+L	Y1	EF537402	Europe	I. ricinus
+L	Bol6	EF537406	Europe	I. ricinus
+L	21347	L42899	Wisconsin	P. leucopus
+L	T255	X81524	Germany	I. ricinus
+M	NA	EU482052	New York	Human
+M	2591	U01892	Connecticut	P. leucopus
+N	80a	DQ437457	New York	Human
+N	CS8	DQ437470	New York	I. scapularis
+N	MI418	EF537430	Michigan	P. leucopus
+N	NA	EU482053	New York	Human
+N	26815	L42897	Connecticut	Chipmunk
+O	NA	EU482056	New York	Human
+O	DUNKIRK	X84778	New York	Human
+P	20006	U91796	France	I. ricinus
+Q	Bol15	EF537398	Europe	I. ricinus
+Q	212	U91790	France	I. ricinus
+R	Esp1	U91791	Spain	I. ricinus
+R	NE56	U91800	Switzerland	I. ricinus
+S	Bol26	EF537417	Europe	I. ricinus
+S	Z136	U91793	Germany	I. ricinus
+T	NA	EU482054	New York	Human
+U	94a	DQ437460	New York	Human
+U	CS5	DQ437467	New York	I. scapularis
+U	NA	EU482055	New York	Human
+V	Bol29	EF537407	Europe	Human
+V	Bol30	EF537408	Europe	Human
+W	Ri5	EF537414	Finland	I. ricinus
+X	SV1	EF537427	Finland	I. ricinus
