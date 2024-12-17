@@ -1,8 +1,8 @@
-FROM python:3.9-slim
+FROM python:3.11-slim
 
 LABEL org.opencontainers.image.authors="mfoster11@mgh.harvard.edu" \
-    org.opencontainers.image.source="https://github.com/mjfos2r/plasmid_caller" \
-    org.opencontainers.image.description="Python3 application for the classification of plasmids in Borrelia burgdorferi genome assemblies" \
+    org.opencontainers.image.source="https://github.com/mjfos2r/ospC_classifier" \
+    org.opencontainers.image.description="Python3 application for the classification of ospC allele type in Borrelia burgdorferi genome assemblies" \
     org.opencontainers.image.version="1.0.0" \
     maintainer="mfoster11@mgh.harvard.edu"
 
@@ -24,8 +24,10 @@ RUN tar -xzvf /tmp/blast/ncbi-blast-2.16.0+-x64-linux.tar.gz -C /tmp/blast/ --st
 RUN rm -rf /tmp/blast
 
 COPY ["db", "/db/"]
-COPY ["requirements.txt", "ospC_classifier.py", "/app/"]
+COPY ["requirements.txt", "/app/"]
 
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
-ENTRYPOINT ["python", "/app/plasmid_caller.py"]
+COPY ["ospC_classifier.py", "/app/"]
+
+ENTRYPOINT ["python", "/app/ospC_classifier.py"]
