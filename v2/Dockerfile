@@ -11,8 +11,8 @@ RUN apt-get update && apt-get install -y \
     wget \
     && rm -rf /var/lib/apt/lists/*
 
-RUN mkdir /tmp/blast /db /app
-WORKDIR /app
+RUN mkdir /tmp/blast /db /opt
+WORKDIR /opt
 
 RUN wget -P /tmp/blast https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ncbi-blast-2.16.0+-x64-linux.tar.gz
 RUN wget -P /tmp/blast https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ncbi-blast-2.16.0+-x64-linux.tar.gz.md5
@@ -24,10 +24,10 @@ RUN tar -xzvf /tmp/blast/ncbi-blast-2.16.0+-x64-linux.tar.gz -C /tmp/blast/ --st
 RUN rm -rf /tmp/blast
 
 COPY ["db", "/db/"]
-COPY ["requirements.txt", "/app/"]
+COPY ["requirements.txt", "/opt/"]
 
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
-COPY ["ospC_classifier.py", "/app/"]
+COPY ["ospC_classifier.py", "/opt/"]
 
 ENTRYPOINT ["python", "/app/ospC_classifier.py"]
