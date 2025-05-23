@@ -131,8 +131,7 @@ def get_db_type(db_dir):
 
 def get_blast_command(prog, input_file, output_path, database, threads):
     """Construct a params dict from the given input for use in run_blast()"""
-    file_id = Path(input_file).stem
-    output_file = f"{output_path}/{file_id}_blast_results.xml"
+    output_file = f"{output_path}/ospC_blast_results.xml"
     return {
         "program": prog,
         "query": input_file,
@@ -456,7 +455,7 @@ def main():
 
         # define paths
         results_dir = args.output / db_name / "xml_files"
-        xml_file = results_dir / f"{file_id}_blast_results.xml"
+        xml_file = results_dir / "ospC_blast_results.xml"
         # table paths
         full_table = args.output / "ospC_all.tsv"
         best_table = args.output / "ospC_best.tsv"
