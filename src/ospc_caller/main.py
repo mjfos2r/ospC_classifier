@@ -226,13 +226,12 @@ def parse_hit_id(hit_id):
     return ref_id, ospC_type
 
 
-def parse_blast_xml(xml_file, args, *, dbs_dir: Path) -> dict:
+def parse_blast_xml(xml_file, args, *) -> dict:
     """
     rewritten XML parsing function.
     """
     # ---------------- prep ----------------
     assembly_id = Path(xml_file).stem.replace("_blast_results", "")
-    dbs_dir = Path(dbs_dir)
 
     # master field list ( += contig_len which was missing in the old list)
     KEYS = [
