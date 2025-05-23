@@ -325,11 +325,13 @@ def get_hits_table(hits):
 
 def parse_to_tsv(xml_file, full_table_path, args, db_path):
     hits = parse_blast_xml(xml_file, args)
-    hits_df = get_hits_table(hits)
-    hits_df.to_csv(full_table_path, sep="\t", index=False)
+    parsed_df = get_hits_table(hits)
+    parsed_df.to_csv(full_table_path, sep="\t", index=False)
 
-    if hits_df.empty: # me, when no hits
+    if parsed_df.empty: # me, when no hits
         return pandas.DataFrame(), pandas.DataFrame(), "NA"
+
+    hits_df = parsed_df.dropna(subset=["overall_percent_identity"])
 
     unique_contigs = hits_df["contig_id"].unique()
 
