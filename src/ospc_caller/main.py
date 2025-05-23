@@ -326,8 +326,7 @@ class FullVersion(argparse.Action):
         print(blast_manager.versions)
         parser.exit(0)
 
-
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(
         prog="ospC_classifier", description="Michael's handy dandy ospC type classifier"
     )
@@ -414,3 +413,6 @@ if __name__ == "__main__":
 
     print("Finished!")
     return 0
+
+if __name__ == "__main__":
+    main()
