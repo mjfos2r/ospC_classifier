@@ -369,7 +369,7 @@ def parse_results(
     )
 
     with open(best_table_path.parent / "ospC_type.txt", "w") as handle:
-        handle.write(ospc_type)
+        handle.write(f"{ospc_type}\n")
 
     # Write clean hits
     #if clean_hits:
