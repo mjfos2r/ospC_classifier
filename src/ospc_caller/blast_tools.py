@@ -145,7 +145,7 @@ def get_db_type(db_dir):
     try:
         print(f"Getting database information from databases contained in: {db_dir}")
         print(f"Contents: {db_dir_contents}")
-        result = blast_manager.run_blast_command(
+        result = BlastManager().run_blast_command(
             "blastdbcmd",
             list=db_dir,
             recursive=True,
