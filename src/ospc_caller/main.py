@@ -328,7 +328,7 @@ def get_hits_table(hits):
 
 
 def parse_to_tsv(xml_file, full_table_path, args, db_path):
-    hits = parse_blast_xml(xml_file, args, dbs_dir)
+    hits = parse_blast_xml(xml_file, args)
     hits_df = get_hits_table(hits)
     hits_df.to_csv(full_table_path, sep="\t", index=False)
 
@@ -356,7 +356,6 @@ def parse_results(
     full_table_path,
     best_table_path,
     contam_table_path,
-    tables_dir,
     args,
     db_path,
 ):
@@ -471,7 +470,7 @@ def main():
         )
         run_blast(blast_params)
         parse_results(
-            xml_file, full_table, best_table, contam_table, tables_dir, args, db_path
+            xml_file, full_table, best_table, contam_table, args, db_path
         )
 
     print("Finished!")
