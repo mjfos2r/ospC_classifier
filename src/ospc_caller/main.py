@@ -369,17 +369,16 @@ def parse_results(
         handle.write(ospc_type)
 
     # Write clean hits
-    if clean_hits:
-        clean_hits.to_csv(best_table_path, sep="\t", index=False)
-    else:
-        pandas.DataFrame().to_csv(best_table_path, sep="\t", index=False)
+    #if clean_hits:
+    clean_hits.to_csv(best_table_path, sep="\t", index=False)
+    #else:
+    #    pandas.DataFrame().to_csv(best_table_path, sep="\t", index=False)
 
     # Write contaminated hits
-    if contam_hits:
-        contaminated_hits = pandas.concat(contam_hits, ignore_index=True)
-        contaminated_hits.to_csv(contam_table_path, sep="\t", index=False)
-    else:
-        pandas.DataFrame().to_csv(contam_table_path, sep="\t", index=False)
+    #if contam_hits:
+    contaminated_hits.to_csv(contam_table_path, sep="\t", index=False)
+    #else:
+    #    pandas.DataFrame().to_csv(contam_table_path, sep="\t", index=False)
 
 
 class FullVersion(argparse.Action):
