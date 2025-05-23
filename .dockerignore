@@ -5,7 +5,7 @@
 !src
 !scripts
 !pyproject.toml
-vendor
+src/ospc_caller/vendor
 old
 notes
 docs
