@@ -376,7 +376,7 @@ def parse_results(
 
     # Write contaminated hits
     #if contam_hits:
-    contaminated_hits.to_csv(contam_table_path, sep="\t", index=False)
+    contam_hits.to_csv(contam_table_path, sep="\t", index=False)
     #else:
     #    pandas.DataFrame().to_csv(contam_table_path, sep="\t", index=False)
 
