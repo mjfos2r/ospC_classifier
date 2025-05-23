@@ -328,23 +328,27 @@ def parse_to_tsv(xml_file, full_table_path, args, db_path):
     hits_df = get_hits_table(hits)
     hits_df.to_csv(full_table_path, sep="\t", index=False)
 
-    if len(hits_df) == 0:
+    if hit_df.empty: # me, when no hits
         return pandas.DataFrame(), pandas.DataFrame(), "NA"
 
     unique_contigs = hits_df["contig_id"].unique()
 
-    if len(unique_contigs) <= 1:
+    if len(unique_contigs) == 1:
         # Single contig - get best hit
-        best_hit = hits_df.loc[hits_df["overall_percent_identity"].idxmax()]
+        best_idx = hits_df["overall_percent_identity"].idmax()
+        best_hit = hits_df.loc[best_idx]
+        best_df = pandas.DataFrame([best_hit]).reset_index(drop=True)
         ospc_type = hits_df["ospC_type"]
-        return pandas.DataFrame([best_hit]), pandas.DataFrame(), ospc_type
+        return best_df, pandas.DataFrame(), ospc_type
     else:
         # Multiple contigs - get best hit for each contig
-        contaminated_hits = hits_df.loc[
-            hits_df.groupby("contig_id")["overall_percent_identity"].idxmax()
-        ]
-        ospc_type = "MULTI"
-        return pandas.DataFrame(), contaminated_hits, ospc_type
+        idxs = (
+            hits_df
+            .groupby("contig_id")["overall_percent_identity"]
+            .idxmax()
+        )
+        multi_df = hits_df.loc[idxs].reset_index(drop=True)
+        return pandas.DataFrame(), multi_df, "MULTI"
 
 
 def parse_results(
