@@ -1,16 +1,18 @@
 from __future__ import annotations
+
+import os
 import subprocess
-from pathlib import Path
 from importlib import resources
-import sys
+from pathlib import Path
+
 
 class BlastManager:
     """Manages BLAST binary access and execution"""
 
     def __init__(self) -> None:
-        self.module_dir = Path(__file__).parent
+        self.module_dir = Path(__package__).parent
         # locate manage_blast.sh as part of the package.
-        top_pkg = Path(__file__).parent.name.split('.', 1)[0]
+        top_pkg = Path(__package__).parent.name.split(".", 1)[0]
         scripts_pkg = f"{top_pkg}.scripts"
         with resources.as_file(
             resources.files(scripts_pkg).joinpath("manage_blast.sh")
@@ -19,7 +21,15 @@ class BlastManager:
 
         self.vendor_dir = self.manage_script.parent.parent / "vendor" / "blast"
         self.vendor_dir.mkdir(parents=True, exist_ok=True)
-        self.binaries: list[str] = ["blastn", "blastp", "blastx", "tblastn", "tblastx", "makeblastdb", "blastdbcmd"]
+        self.binaries: list[str] = [
+            "blastn",
+            "blastp",
+            "blastx",
+            "tblastn",
+            "tblastx",
+            "makeblastdb",
+            "blastdbcmd",
+        ]
         self._blast_path: Path | None = None
         self._blast_source: str | None = None
         self._versions: str | None = None
@@ -54,7 +64,7 @@ class BlastManager:
             [str(self.manage_script), "path"],
             text=True,
             stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT
+            stderr=subprocess.STDOUT,
         )
         last_line = ""
         assert proc.stdout is not None
@@ -65,7 +75,9 @@ class BlastManager:
         proc.wait()
 
         if proc.returncode != 0:
-            raise RuntimeError(f"manage_blast.sh failed with exit-code {proc.returncode}")
+            raise RuntimeError(
+                f"manage_blast.sh failed with exit-code {proc.returncode}"
+            )
 
         if not last_line.strip():
             raise RuntimeError("manage_blast.sh produced no path on stdout")
@@ -116,7 +128,9 @@ class BlastManager:
         lines = []
         for binary in self.binaries:
             path = self.get_binary_path(binary)
-            proc = subprocess.run( [str(path), "-version"], check=True, text=True, capture_output=True)
+            proc = subprocess.run(
+                [str(path), "-version"], check=True, text=True, capture_output=True
+            )
             lines.append(f"{binary}\t{proc.stdout.splitlines()[0].split(': ')[1]}")
         self._versions = "\n".join(lines)
 
@@ -142,7 +156,9 @@ def get_db_type(db_dir):
 
     db_prog_pairs: list[tuple[str, str]] = []
 
-    for line in (result.stdout.splitlines()):  # [:-1]:  # last line is empty so don't iterate to it!
+    for line in (
+        result.stdout.splitlines()
+    ):  # [:-1]:  # last line is empty so don't iterate to it!
         if not line.strip():
             continue
 
