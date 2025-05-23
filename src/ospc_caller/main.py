@@ -331,12 +331,12 @@ def parse_to_tsv(xml_file, full_table_path, args, db_path):
     hits_df = get_hits_table(hits)
     hits_df.to_csv(full_table_path, sep="\t", index=False)
 
-    if hits_df.empty:
+    if len(hits_df) == 0:
         return pandas.DataFrame(), pandas.DataFrame(), "NA"
 
     unique_contigs = hits_df["contig_id"].unique()
 
-    if len(unique_contigs) == 1:
+    if len(unique_contigs) <= 1:
         # Single contig - get best hit
         best_hit = hits_df.loc[hits_df["overall_percent_identity"].idxmax()]
         ospc_type = hits_df["ospC_type"]
