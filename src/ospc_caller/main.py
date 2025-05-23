@@ -468,7 +468,7 @@ def main():
         )
         run_blast(blast_params)
         parse_results(
-            xml_file, full_table, best_table, contam_table, args, db_path
+            xml_file, full_table, best_table, contam_table, args,
         )
 
     print("Finished!")
