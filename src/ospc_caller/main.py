@@ -267,7 +267,7 @@ def parse_blast_xml(xml_file, args) -> dict:
             hits = blast_hits[contig_id]
 
             if len(record.alignments) == 0:
-                hits = dict(zip(KEYS, "NaN" * len(keys)))
+                hits = dict(zip(KEYS, "NaN" * len(KEYS)))
 
             if not record.alignments:
                 blast_hits[contig_id].append(
