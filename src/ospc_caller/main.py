@@ -12,6 +12,7 @@ import glob
 import os
 from collections import defaultdict
 from pathlib import Path
+import importlib
 
 import pandas
 from Bio import SeqIO
@@ -46,7 +47,7 @@ def _db_path(path_str: str = None) -> Path:
 
     try:
         # print("Looking for bundled databases: [ 'wp', 'pf32' ]")
-        spec = importlib.util.find_spec("plasmid_caller")
+        spec = importlib.util.find_spec(__package__)
 
         if spec and spec.origin:
             package_dir = Path(spec.origin).parent
