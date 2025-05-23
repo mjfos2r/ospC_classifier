@@ -452,14 +452,13 @@ def main():
         db_name = Path(db_path).stem
         # define paths
         results_dir = args.output / db_name / "xml_files"
-        xml_file = results_dir / f"{file_id}_blast_results.xml"
-        full_table = results_dir / f"{file_id}_all.tsv"
-        best_table = results_dir / f"{file_id}_best.tsv"
-        contam_table = results_dir / f"{file_id}_contam.tsv"
+        xml_file = args.output / f"{file_id}_blast_results.xml"
+        full_table = args.output / f"{file_id}_all.tsv"
+        best_table = args.output / f"{file_id}_best.tsv"
+        contam_table = args.output / f"{file_id}_contam.tsv"
 
         print("Creating results and tables directories.")
         results_dir.mkdir(parents=True, exist_ok=True)
-        tables_dir.mkdir(parents=True, exist_ok=True)
 
         # get params and run blast
         blast_params = get_blast_command(
