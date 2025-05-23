@@ -230,7 +230,7 @@ def parse_blast_xml(xml_file, args) -> dict:
     rewritten XML parsing function.
     """
     # ---------------- prep ----------------
-    assembly_id = Path(xml_file).stem.replace("_blast_results", "")
+    assembly_id = Path(args.input).stem
 
     # master field list ( += contig_len which was missing in the old list)
     KEYS = [
@@ -322,7 +322,7 @@ def get_hits_table(hits):
     return df
 
 
-def parse_to_tsv(xml_file, full_table_path, args, db_path):
+def parse_to_tsv(xml_file, full_table_path, args):
     hits = parse_blast_xml(xml_file, args)
     parsed_df = get_hits_table(hits)
     parsed_df.to_csv(full_table_path, sep="\t", index=False)
@@ -358,13 +358,11 @@ def parse_results(
     best_table_path,
     contam_table_path,
     args,
-    db_path,
 ):
     clean_hits, contam_hits, ospc_type = parse_to_tsv(
         xml_file,
         full_table_path,
         args,
-        db_path,
     )
 
     with open(best_table_path.parent / "ospC_type.txt", "w") as handle:
