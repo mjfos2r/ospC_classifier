@@ -462,14 +462,8 @@ def main():
         tables_dir.mkdir(parents=True, exist_ok=True)
 
         # get params and run blast
-        blast_params = get_blast_command(
-            prog, args.input, results_dir, db_path, args.threads
-        )
+        blast_params = get_blast_command(prog, args.input, results_dir, db_path, args.threads)
         run_blast(blast_params)
-
-        # get results
-        results = get_results(results_dir)
-
         parse_results(xml_file,full_table, best_table, contam_table, tables_dir, args, db_path)
 
     print("Finished!")
