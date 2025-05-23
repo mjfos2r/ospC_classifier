@@ -250,23 +250,7 @@ def parse_blast_xml(xml_file, args, *, dbs_dir: Path) -> dict:
         "query_intervals",
         "subject_hit_coords",
     ]
-    [
-        "assembly_id",
-        "contig_id",
-        "contig_len",
-        "plasmid_id",
-        "plasmid_name",
-        "strain",
-        "query_length",
-        "ref_length",
-        "overall_percent_identity",
-        "query_coverage_percent",  # renamed to match later code
-        "query_covered_length",
-        "ref_covered_length",
-        "covered_intervals",
-        "query_intervals",
-        "subject_hit_coords",
-    ]
+
     NA = pandas.NA  # convenient alias
 
     # set up dict for intervals
@@ -396,11 +380,6 @@ def parse_results(
     else:
         pandas.DataFrame().to_csv(contam_table_path, sep="\t", index=False)
 
-
-def get_results(results_dir, quiet=False):
-    return glob.glob(f"{results_dir}/**/*.xml", recursive=True)
-
-
 class FullVersion(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
         print(f"{parser.prog} {__version__}")
@@ -491,7 +470,7 @@ def main():
         # get results
         results = get_results(results_dir)
 
-        parse_results(args.cpus, results, db_name, tables_dir)
+        parse_results(xml_file,full_table, best_table, contam_table, tables_dir, args, db_path)
 
     print("Finished!")
     return 0
