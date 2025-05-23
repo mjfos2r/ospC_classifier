@@ -458,9 +458,9 @@ def main():
         results_dir = args.output / db_name / "xml_files"
         xml_file = results_dir / f"{file_id}_blast_results.xml"
         # table paths
-        full_table = args.output / f"{file_id}_all.tsv"
-        best_table = args.output / f"{file_id}_best.tsv"
-        contam_table = args.output / f"{file_id}_contam.tsv"
+        full_table = args.output / "ospC_all.tsv"
+        best_table = args.output / "ospC_best.tsv"
+        contam_table = args.output / "ospC_contam.tsv"
 
         print("Creating results and tables directories.")
         results_dir.mkdir(parents=True, exist_ok=True)
