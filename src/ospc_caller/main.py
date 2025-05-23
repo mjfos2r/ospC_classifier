@@ -450,9 +450,11 @@ def main():
         db_path = db[0]
         prog = db[1]
         db_name = Path(db_path).stem
+
         # define paths
         results_dir = args.output / db_name / "xml_files"
-        xml_file = args.output / f"{file_id}_blast_results.xml"
+        xml_file = results_dir / f"{file_id}_blast_results.xml"
+        # table paths
         full_table = args.output / f"{file_id}_all.tsv"
         best_table = args.output / f"{file_id}_best.tsv"
         contam_table = args.output / f"{file_id}_contam.tsv"
