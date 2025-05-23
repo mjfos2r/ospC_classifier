@@ -1,2 +1,0 @@
-same type == <=2% divergence
-different type == >=8% divergence

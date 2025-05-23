@@ -1,0 +1,14 @@
+*
+.venv
+!README.md
+!db
+!src
+!scripts
+!pyproject.toml
+vendor
+old
+notes
+docs
+.venv
+!Dockerfile
+test_out

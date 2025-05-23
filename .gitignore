@@ -1,4 +1,12 @@
 ## .gitignore
 
-.ipynb_checkpoints/
 .DS_Store
+old
+*.tar.gz
+*.tar.gz.md5
+.ipynb_checkpoints
+.vscode
+.snakemake
+__pycache__
+src/ospc_caller/vendor
+test_out
