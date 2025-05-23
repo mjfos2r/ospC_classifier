@@ -327,7 +327,7 @@ def get_hits_table(hits):
     return df
 
 
-def parse_to_tsv(xml_file, full_table_path, args, dbs_dir):
+def parse_to_tsv(xml_file, full_table_path, args, db_path):
     hits = parse_blast_xml(xml_file, args, dbs_dir)
     hits_df = get_hits_table(hits)
     hits_df.to_csv(full_table_path, sep="\t", index=False)
@@ -361,7 +361,10 @@ def parse_results(
     db_path,
 ):
     clean_hits, contam_hits, ospc_type = parse_to_tsv(
-        xml_file, full_table_path, args, db_path, best_table_path, tables_dir
+        xml_file,
+        full_table_path,
+        args,
+        db_path,
     )
 
     with open(best_table_path.parent / "ospC_type.txt", "w") as handle:
@@ -379,6 +382,7 @@ def parse_results(
         contaminated_hits.to_csv(contam_table_path, sep="\t", index=False)
     else:
         pandas.DataFrame().to_csv(contam_table_path, sep="\t", index=False)
+
 
 class FullVersion(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
@@ -462,9 +466,13 @@ def main():
         tables_dir.mkdir(parents=True, exist_ok=True)
 
         # get params and run blast
-        blast_params = get_blast_command(prog, args.input, results_dir, db_path, args.threads)
+        blast_params = get_blast_command(
+            prog, args.input, results_dir, db_path, args.threads
+        )
         run_blast(blast_params)
-        parse_results(xml_file,full_table, best_table, contam_table, tables_dir, args, db_path)
+        parse_results(
+            xml_file, full_table, best_table, contam_table, tables_dir, args, db_path
+        )
 
     print("Finished!")
     return 0
