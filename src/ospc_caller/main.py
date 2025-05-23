@@ -9,17 +9,17 @@ __version__ = about.__version__
 
 import argparse
 import glob
+import importlib
 import os
 from collections import defaultdict
 from pathlib import Path
-import importlib
 
 import pandas
 from Bio import SeqIO
 from Bio.Blast import NCBIXML
 from intervaltree import IntervalTree
 
-from .blast_tools import BlastManager, get_blast_command, get_db_type, run_blast
+from .blast_tools import BlastManager
 
 # init blast_manager
 blast_manager = BlastManager()
@@ -81,6 +81,86 @@ def _db_path(path_str: str = None) -> Path:
         "Could not find db relative to package location or relative to this file. Defaulting to the container path: '/db'"
     )
     return Path("/db")  # if all else fails return the container path. (BAD)
+
+
+# this is when dbs exist and are of proper version.
+def get_db_type(db_dir):
+    """Get the database name and type for execution"""
+    db_dir = db_dir.resolve() if isinstance(db_dir, Path) else Path(db_dir).resolve()
+    print(f"DB_Dir: {db_dir}")
+    db_dir_contents = os.listdir(db_dir)
+    print(db_dir_contents)
+    try:
+        print(f"Getting database information from databases contained in: {db_dir}")
+        print(f"Contents: {db_dir_contents}")
+        result = blast_manager.run_blast_command(
+            "blastdbcmd",
+            list=db_dir,
+            recursive=True,
+        )
+    except Exception as exc:
+        print(f"[get_db_type] blastdbcmd failed: {exc}")
+        return []
+
+    db_prog_pairs: list[tuple[str, str]] = []
+
+    for line in (
+        result.stdout.splitlines()
+    ):  # [:-1]:  # last line is empty so don't iterate to it!
+        if not line.strip():
+            continue
+
+        parts = line.split()
+        if len(parts) < 2:
+            print(f"[get_db_type] Unrecognized line: {line!r}")
+            continue
+
+        name, db_type = parts[0], parts[1].lower()
+
+        if db_type == "protein":
+            program = "blastx"
+        elif db_type == "nucleotide":
+            program = "blastn"
+        else:
+            print(f"[get_db_type] Unknown DB type {db_type!r} for {name}")
+            continue
+        db_prog_pairs.append((name, program))
+        print(f"[get_db_type] {name:<40} -> {program}")
+    return db_prog_pairs
+
+
+def get_blast_command(prog, input_file, output_path, database, threads):
+    """Construct a params dict from the given input for use in run_blast()"""
+    file_id = Path(input_file).stem
+    output_file = f"{output_path}/{file_id}_blast_results.xml"
+    return {
+        "program": prog,
+        "query": input_file,
+        "db": database,
+        "out": output_file,
+        "evalue": "1e-100",
+        "num_threads": threads,
+        "outfmt": "5",
+        "max_target_seqs": "5",
+        "max_hsps": "10",
+    }
+
+
+def run_blast(params):
+    """Run a blast command using blast_manager"""
+    try:
+        if isinstance(params, dict):
+            program = params.pop(
+                "program", "blastn"
+            )  # blastn if we don't have one.. FIX
+            return blast_manager.run_blast_command(program, **params)
+        return (
+            f"SUCCESS: {' '.join(command)}" if result.returncode == 0 else result.stderr
+        )
+    except subprocess.CalledProcessError as e:
+        return f"FAILURE: '{command}'\nerror: {e.stderr}"
+    except Exception as e:
+        return f"An unexpected error occurred: {str(e)}"
 
 
 def calculate_percent_identity_and_coverage(alignment):
@@ -327,6 +407,7 @@ class FullVersion(argparse.Action):
         print(blast_manager.versions)
         parser.exit(0)
 
+
 def main():
     parser = argparse.ArgumentParser(
         prog="ospC_classifier", description="Michael's handy dandy ospC type classifier"
@@ -414,6 +495,7 @@ def main():
 
     print("Finished!")
     return 0
+
 
 if __name__ == "__main__":
     main()
