@@ -337,7 +337,7 @@ def parse_to_tsv(xml_file, full_table_path, args, db_path):
 
     if len(unique_contigs) == 1:
         # Single contig - get best hit
-        best_idx = hits_df["overall_percent_identity"].idmax()
+        best_idx = hits_df["overall_percent_identity"].idxmax()
         best_hit = hits_df.loc[best_idx]
         best_df = pandas.DataFrame([best_hit]).reset_index(drop=True)
         ospc_type = hits_df["ospC_type"]
