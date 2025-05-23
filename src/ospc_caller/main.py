@@ -226,7 +226,7 @@ def parse_hit_id(hit_id):
     return ref_id, ospC_type
 
 
-def parse_blast_xml(xml_file, args, *) -> dict:
+def parse_blast_xml(xml_file, args) -> dict:
     """
     rewritten XML parsing function.
     """
