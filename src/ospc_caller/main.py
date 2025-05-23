@@ -328,7 +328,7 @@ def parse_to_tsv(xml_file, full_table_path, args, db_path):
     hits_df = get_hits_table(hits)
     hits_df.to_csv(full_table_path, sep="\t", index=False)
 
-    if hit_df.empty: # me, when no hits
+    if hits_df.empty: # me, when no hits
         return pandas.DataFrame(), pandas.DataFrame(), "NA"
 
     unique_contigs = hits_df["contig_id"].unique()
