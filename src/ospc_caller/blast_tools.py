@@ -10,8 +10,10 @@ class BlastManager:
     def __init__(self) -> None:
         self.module_dir = Path(__file__).parent
         # locate manage_blast.sh as part of the package.
+        top_pkg = Path(__file__).parent.name.split('.', 1)[0]
+        scripts_pkg = f"{top_pkg}.scripts"
         with resources.as_file(
-            resources.files("plasmid_caller.scripts").joinpath("manage_blast.sh")
+            resources.files(scripts_pkg).joinpath("manage_blast.sh")
         ) as script_path:
             self.manage_script = script_path.resolve()
 
