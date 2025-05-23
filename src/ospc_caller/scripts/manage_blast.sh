@@ -32,7 +32,6 @@ compare_versions() {
 
 # check if we've got a system blast executable that's compliant with the specified version.
 check_system_blast() {
-    echo -e "${YELLOW}Checking for system BLAST installation...${NC}"
     # check for the command and whether or not it's on path
     if command -v blastn &> /dev/null; then
         local v=$(blastn -version | head -n 1 | sed -E 's/.*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
