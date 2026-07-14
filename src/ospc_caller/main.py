@@ -351,6 +351,7 @@ def parse_to_tsv(xml_file, full_table_path, args):
         multi_df = hits_df.loc[idxs].reset_index(drop=True)
         return pandas.DataFrame(), multi_df, "MULTI"
 
+## todo: Identify coordinates of ospC and then extract and dump to fasta.
 
 def parse_results(
     xml_file,

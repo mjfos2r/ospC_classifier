@@ -1,0 +1,7 @@
+*
+!db
+!literature
+!Dockerfile
+!ospC_classifier.py
+!requirements.txt
+!blast_parsing_dict.pkl

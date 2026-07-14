@@ -1,0 +1,97 @@
+Region	ospC_type	Isolate	gb_acc	Location/collection	Host/vector	DNA_isolation_source
+Europe	Q	NE5220	JQ253799	Switzerland/2010	I. ricinus	Spirochete culture
+Europe	L	NE5222	JQ353800	Switzerland/2010	I. ricinus	Spirochete culture
+Europe	V	NE5248	JQ352801	Switzerland/2010	I. ricinus	Spirochete culture
+Europe	R	NE5261	JQ352802	Switzerland/2010	I. ricinus	Spirochete culture
+Europe	B	NE5264	JQ352803	Switzerland/2010	I. ricinus	Spirochete culture
+Europe	L	NE5266	JQ352804	Switzerland/2010	I. ricinus	Spirochete culture
+Europe	R	NE5267	JQ352805	Switzerland/2010	I. ricinus	Spirochete culture
+Europe	L	SKT-2	AY597021	Slovakia/2004	I. ricinus	Spirochete culture
+Europe	B	SKT-9	AY597028	Slovakia/2004	I. ricinus	Spirochete culture
+Europe	L	SLV 1	JQ236853	Slovenia/2006	Human	Spirochete culture
+Europe	B	SLV 2	JQ236854	Slovenia/2006	Human	Spirochete culture
+Europe	R	S277(+2)	JF754968	Czech Republic/2010	I. ricinus	Whole tick
+Europe	R	B4/N39Aug	JF754971	Germany/2010	I. ricinus	Whole tick
+Europe	Q	S1/11(+1)	JF754969	Czech Republic/2010	I. ricinus	Whole tick
+Europe	V	H	JQ219681	Hungary/2000	Human	Human skin
+Europe	B	Brno35(+8)	JQ219682	Czech Republic/2009	Human	Serum/joint fluid
+Europe	A	N 12	JQ219683	Czech Republic/2008	Human	Human serum
+Europe	B	N103(+20)	JQ219684	Czech Republic/2010	Human	Serum/joint fluid
+USA	B	BUL1	JF723215	GA/1994	N. floridana	Spirochete culture
+USA	G	BUL3	JF723216	GA/1994	P. gossypinus	Spirochete culture
+USA	B	BUL4	JF723217	GA/1994	P. gossypinus	Spirochete culture
+USA	B	BUL5	JF723218	GA/1994	P. gossypinus	Spirochete culture
+USA	B	BUL6	JF723219	GA/1994	P. gossypinus	Spirochete culture
+USA	G	BUL8	JF723220	GA/1995	P. gossypinus	Spirochete culture
+USA	B	BUL10	JF723221	GA/1997	P. gossypinus	Spirochete culture
+USA	H	MI 1	JF723262	FL/1992	P. gossypinus	Spirochete culture
+USA	G	SCCH 3	JF723222	SC/1995	I. scapularis	Spirochete culture
+USA	B	SCCH 9	JF723223	SC/1995	P. gossypinus	Spirochete culture
+USA	B	SCCH 13	JF723224	SC/1995	P. gossypinus	Spirochete culture
+USA	B	SCCH 19	JF723226	SC/1995	P. gossypinus	Spirochete culture
+USA	L	SCCH 24	JF723228	SC/1995	S. hispidus	Spirochete culture
+USA	G	SCCH 25	JF723229	SC/1995	S. hispidus	Spirochete culture
+USA	G	SCCH 28	JF723231	SC/1995	S. hispidus	Spirochete culture
+USA	L	SCCH 30	JF723232	SC/1995	P. gossypinus	Spirochete culture
+USA	G	SCCH 31	JF723233	SC/1995	P. gossypinus	Spirochete culture
+USA	G	SCGT 4	JF723263	SC/1995	P. gossypinus	Spirochete culture
+USA	G	SCGT 7	JF723264	SC/1995	I. affinis	Spirochete culture
+USA	L	SCGT 16	JF723265	SC/1995	P. gossypinus	Spirochete culture
+USA	H	SCGT 17	JF723266	SC/1995	P. gossypinus	Spirochete culture
+USA	L	SCI 1	JF723234	GA/1993	P. gossypinus	Spirochete culture
+USA	B	SCI 3	JF723235	GA/1993	P. gossypinus	Spirochete culture
+USA	G	SCSC 2	JF723267	SC/1995	P. gossypinus	Spirochete culture
+USA	G	SCSC 3	JF723268	SC/1995	I. affinis	Spirochete culture
+USA	G	SCSC 5	JF723269	SC/1995	I. affinis	Spirochete culture
+USA	G	SCSC 6	JF723270	SC/1995	I. affinis	Spirochete culture
+USA	B	SCW 1	JF723242	SC/1994	P. gossypinus	Spirochete culture
+USA	H	SCW 2	JF723243	SC/1994	P. gossypinus	Spirochete culture
+USA	B	SCW 3	JF723244	SC/1994	P. gossypinus	Spirochete culture
+USA	H	SCW 4	JF723245	SC/1994	P. gossypinus	Spirochete culture
+USA	H	SCW 6	JF723246	SC/1994	P. gossypinus	Spirochete culture
+USA	L	SCW 9	JF723247	SC/1994	S. hispidus	Spirochete culture
+USA	L	SCW 12	JF723248	SC/1994	P. gossypinus	Spirochete culture
+USA	B	SCW 25	JF723249	SC/1994	P. gossypinus	Spirochete culture
+USA	L	SCW 43	JF723250	SC/1995	I. affinis	Spirochete culture
+USA	L	SCW 44	JF723251	SC/1995	I. affinis	Spirochete culture
+USA	H	SCW 47	JF723252	SC/1995	I. affinis	Spirochete culture
+USA	L	SCW 48	JF723253	SC/1995	I. affinis	Spirochete culture
+USA	B	SCW 53	JF723254	SC/1995	I. affinis	Spirochete culture
+USA	L	SCW 54	JF723255	SC/1995	I. affinis	Spirochete culture
+USA	G	SCW 57	JF723256	SC/1995	I. affinis	Spirochete culture
+USA	B	SCW 58	JF723257	SC/1995	I. affinis	Spirochete culture
+USA	G	SCW 59	JF723258	SC/1995	I. affinis	Spirochete culture
+USA	L	SCW 60	JF723259	SC/1995	I. affinis	Spirochete culture
+USA	L	SCW 61	JF723260	SC/1995	I. affinis	Spirochete culture
+USA	B	SCW 62	JF723261	SC/1995	I. affinis	Spirochete culture
+USA	L	SI 14	JF723236	GA/1995	I. affinis	Spirochete culture
+USA	B	SI 15	JF723237	GA/1995	I. affinis	Spirochete culture
+USA	L	SI 16	JF723238	GA/1995	I. affinis	Spirochete culture
+USA	L	SI 17	JF723239	GA/1995	I. affinis	Spirochete culture
+USA	G	SI 18	JF723240	GA/1995	I. affinis	Spirochete culture
+USA	L	SI 19	JF723241	GA/1995	I. affinis	Spirochete culture
+USA	D	BOR4	JQ308215	CA/2004	I. pacificus	Spirochete culture
+USA	H	BOR53	JQ308216	CA/2004	I. pacificus	Spirochete culture
+USA	E3	BTE68	JQ308217	CA/2004	I. pacificus	Spirochete culture
+USA	A	BTW11	JQ308218	CA/2004	I. pacificus	Spirochete culture
+USA	E3	BTW16	JQ308219	CA/2004	I. pacificus	Spirochete culture
+USA	H3	BTW37	JQ308220	CA/2004	I. pacificus	Spirochete culture
+USA	G	BTW52	JQ308221	CA/2004	I. pacificus	Spirochete culture
+USA	M	BTW62	FJ932736	CA/2004	I. pacificus	Spirochete culture
+USA	H3	BTW67	JQ308222	CA/2004	I. pacificus	Spirochete culture
+USA	D	CHRW46	JQ308223	CA/2004	I. pacificus	Spirochete culture
+USA	A	CHRW57	JQ308224	CA/2004	I. pacificus	Spirochete culture
+USA	A	FCR13	JQ308225	CA/2004	I. pacificus	Spirochete culture
+USA	F	HOPK32	JQ308226	CA/2004	I. pacificus	Spirochete culture
+USA	G	HOPN45	JQ308227	CA/2004	I. pacificus	Spirochete culture
+USA	I3	HPS6	FJ932734	CA/2004	I. pacificus	Spirochete culture
+USA	I3	HPS61	JQ308235	CA/2004	I. pacificus	Spirochete culture
+USA	E3	HRPW89	FJ932732	CA/2004	I. pacificus	Spirochete culture
+USA	B	HUMB27	JQ308233	CA/2004	T. senex	Spirochete culture
+USA	E3	HUMB150	JQ308234	CA/2004	N. fuscipes	Spirochete culture
+USA	E3	LAG24	JQ308228	CA/2004	I. pacificus	Spirochete culture
+USA	H3	LMSW22	JQ308229	CA/2004	I. pacificus	Spirochete culture
+USA	H3	MCCP65	FJ932733	CA/2004	I. pacificus	Spirochete culture
+USA	H3	SGE03-1	JQ308230	CA/2003	S. griseus	Spirochete culture
+USA	H	SGE03-4	JQ308231	CA/2003	S. griseus	Spirochete culture
+USA	A	SGE03-7	JQ308232	CA/2003	S. griseus	Spirochete culture
