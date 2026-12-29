@@ -1,10 +1,10 @@
 FROM python:3.13-slim
 
-LABEL org.opencontainers.image.authors="mfoster11@mgh.harvard.edu" \
+LABEL org.opencontainers.image.authors="Michael J. Foster" \
     org.opencontainers.image.source="https://github.com/mjfos2r/ospc_caller" \
     org.opencontainers.image.description="Python3 application for the classification of ospC allele type in Borrelia burgdorferi genome assemblies" \
     org.opencontainers.image.version="1.0.0" \
-    maintainer="mfoster11@mgh.harvard.edu"
+    maintainer="Michael J. Foster"
 
 RUN apt-get update && apt-get install -y \
     build-essential \
